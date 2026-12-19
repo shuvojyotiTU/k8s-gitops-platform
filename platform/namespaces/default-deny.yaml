@@ -1,0 +1,18 @@
+# Every app namespace starts with "deny all ingress". Apps then open only what they need.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: webapp-dev
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: webapp-prod
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]

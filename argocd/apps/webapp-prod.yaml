@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: webapp-prod
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: platform
+  source:
+    repoURL: https://github.com/shuvojyotiTU/k8s-gitops-platform.git
+    targetRevision: main
+    path: apps/webapp/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: webapp-prod
+  syncPolicy:
+    # Prod is synced manually (or by a pull request that changes the overlay).
+    syncOptions:
+      - CreateNamespace=false
+      - ServerSideApply=true
